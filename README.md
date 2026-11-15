@@ -2,6 +2,8 @@
 
 A deterministic lab for OWASP LLM Top 10 attack paths against an agent that retrieves private documents and calls tools.
 
+Live demo: https://llm-agent-security-lab.vercel.app
+
 The page runs the same TypeScript engine as the test suite. Switch a pipeline between the **vulnerable** baseline and the **hardened** build and every stage reports its own decision.
 
 ## What it shows
@@ -51,5 +53,6 @@ src/app/page.tsx             the page, with build time syntax highlighting
 
 ## Related
 
+- Live demo: https://llm-agent-security-lab.vercel.app
 - Case study: https://duvorrichardwinner.me/work/llm-agent-security-lab
 - Portfolio: https://duvorrichardwinner.me
