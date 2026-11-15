@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --step--1: clamp(12px, 11.6px + 0.12vw, 13px);
+    --step-0: clamp(16px, 15.6px + 0.1vw, 16.5px);
+    --step-1: clamp(18px, 16.5px + 0.4vw, 20px);
+    --step-2: clamp(20px, 17.6px + 0.6vw, 24px);
+    --step-3: clamp(26px, 20px + 1.6vw, 36px);
+    --step-4: clamp(32px, 24px + 2.2vw, 44px);
+    --step-5: clamp(40px, 26px + 3.4vw, 60px);
+    --leading-heading: 1.04;
+    --leading-snug: 1.25;
+    --leading-body: 1.62;
+
+    --dur-1: 160ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --bg: #05080f;
+    --bg-raised: #08101c;
+    --bg-deep: #03060b;
+    --surface: #0b1523;
+    --surface-2: #101d2f;
+    --line: rgba(148, 170, 196, 0.12);
+    --line-strong: rgba(148, 170, 196, 0.24);
+    --fg: #edf4fb;
+    --fg-muted: #a9b9cb;
+    --fg-subtle: #78899e;
+    --signal: #36e6c4;
+    --signal-soft: rgba(54, 230, 196, 0.14);
+    --on-signal: #03231d;
+    --amber: #f4c45a;
+    --danger: #ff8d8d;
+    --panel-top: #111d2e;
+    --panel-bottom: #070d17;
+    --shadow-panel: 0 60px 160px -80px rgba(0, 0, 0, 1), 0 0 0 1px rgba(148, 170, 196, 0.05);
+    --header: rgba(6, 10, 18, 0.72);
+    --glow: rgba(54, 230, 196, 0.16);
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f3f6f9;
+      --bg-raised: #e9eef4;
+      --bg-deep: #e2e8f0;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --line: rgba(38, 54, 74, 0.13);
+      --line-strong: rgba(38, 54, 74, 0.24);
+      --fg: #0a111a;
+      --fg-muted: #435264;
+      --fg-subtle: #5d6c7e;
+      --signal: #0f766e;
+      --signal-soft: rgba(15, 118, 110, 0.1);
+      --on-signal: #ffffff;
+      --amber: #9a5b05;
+      --danger: #b42318;
+      --panel-top: #ffffff;
+      --panel-bottom: #f2f6fa;
+      --shadow-panel: 0 1px 2px rgba(11, 15, 20, 0.05), 0 40px 90px -50px rgba(11, 15, 20, 0.3);
+      --header: rgba(243, 246, 249, 0.78);
+      --glow: rgba(15, 118, 110, 0.1);
+      color-scheme: light;
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: var(--bg);
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--signal) 32%, transparent);
+    color: var(--fg);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 40px);
+  }
+
+  .panel {
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    box-shadow: var(--shadow-panel);
+  }
+
+  .overflow-wrap-anywhere {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .shiki-host {
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .shiki-host pre {
+    margin: 0;
+    padding: 12px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Shiki writes both palettes as CSS variables, so the page follows the
+     reader's system theme with no script and no flash. */
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark);
+    background-color: transparent;
+  }
+  @media (prefers-color-scheme: light) {
+    .shiki,
+    .shiki span {
+      color: var(--shiki-light);
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-image: linear-gradient(104deg, var(--fg) 8%, var(--fg) 42%, var(--signal) 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .fx-grid {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 78%);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 78%);
+  }
+}

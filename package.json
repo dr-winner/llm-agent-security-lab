@@ -1,0 +1,40 @@
+{
+  "name": "llm-agent-security-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic lab for OWASP LLM Top 10 attack paths against a retrieval and tool calling agent.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "node --no-warnings --experimental-strip-types --test src/lib/lab/engine.test.ts"
+  },
+  "dependencies": {
+    "geist": "^1.9.2",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.20.1",
+    "eslint-config-next": "^15.5.29",
+    "postcss": "8.5.32",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "brace-expansion": "2.1.7",
+    "js-yaml": "4.3.2",
+    "postcss": "8.5.32",
+    "undici": "6.29.1",
+    "zod": "4.6.7"
+  }
+}
