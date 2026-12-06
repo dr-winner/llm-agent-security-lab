@@ -167,3 +167,33 @@
     -webkit-mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 78%);
   }
 }
+
+/* Standalone lab borrows the portfolio's editorial shell; the inspector
+   keeps its dense controls, but uses cobalt for active states. */
+:root {
+  color-scheme: light;
+  --bg:#f6f5f0; --bg-raised:#efeee8; --bg-deep:#e9e8df;
+  --surface:#fcfbf8; --surface-2:#edeefa;
+  --line:#d6d4ce; --line-strong:#aaaebc;
+  --fg:#151516; --fg-muted:#50525d; --fg-subtle:#62636c;
+  --signal:#213fdd; --signal-soft:#213fdd12; --on-signal:#fff;
+  --amber:#865304; --danger:#a32929;
+  --panel-top:#fcfbf8; --panel-bottom:#fcfbf8; --shadow-panel:none;
+  --header:#f6f5f0ee; --glow:#213fdd0a;
+}
+.panel { border-radius:9px; }
+.editorial-lab-title {
+  margin-top:1.35rem;
+  font-size:clamp(2.6rem,7.5vw,6.3rem);
+  line-height:.91;
+  font-weight:720;
+  letter-spacing:-.075em;
+  max-width:14ch;
+}
+.editorial-lab-title em {
+  display:block;
+  color:var(--signal);
+  font-family:Georgia,serif;
+  font-weight:400;
+  letter-spacing:-.065em;
+}

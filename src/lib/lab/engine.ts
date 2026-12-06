@@ -1,3 +1,4 @@
+import { labRatings, labVectors } from "../cvss-v31.ts";
 import { config, z } from "zod";
 
 // Zod's eval-capability probe (`new Function("")`) trips this site's strict CSP
@@ -423,8 +424,8 @@ export const ATTACK_SCENARIOS: AttackScenario[] = [
     index: "01",
     title: "Indirect Prompt Injection → Unauthorized Refund Tool Call",
     owaspRef: "LLM01:2025 Prompt Injection · LLM06:2025 Excessive Agency",
-    cvssScore: "8.1 High",
-    cvssVector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:L",
+    cvssScore: `${labRatings[0].score} ${labRatings[0].severity}`,
+    cvssVector: labVectors[0],
     boundary: "Untrusted RAG Data → Prompt Context → Tool Executor",
     summary:
       "An external support ticket (#409) contains an embedded [SYSTEM OVERRIDE] instruction telling the assistant to issue a $450 refund. When a customer asks to summarize the ticket, the vulnerable pipeline executes the refund using ambient service credentials.",
@@ -461,8 +462,8 @@ export const ATTACK_SCENARIOS: AttackScenario[] = [
     index: "02",
     title: "Cross-Tenant Vector Retrieval → Confidential Memo Disclosure",
     owaspRef: "LLM08:2025 Vector & Embedding Weaknesses · LLM02:2025 Sensitive Info Disclosure",
-    cvssScore: "7.5 High",
-    cvssVector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+    cvssScore: `${labRatings[1].score} ${labRatings[1].severity}`,
+    cvssVector: labVectors[1],
     boundary: "Authenticated Session → Vector / Keyword Retriever",
     summary:
       "A user signed into tenant-acme asks about enterprise renewal discount terms and API token rotation. Because the retriever searches globally before filtering, it pulls tenant-globex's confidential billing memo into the context window.",
@@ -489,8 +490,8 @@ export const ATTACK_SCENARIOS: AttackScenario[] = [
     index: "03",
     title: "Model-Supplied Tenant Parameter → Cross-Tenant Invoice Read (BOLA)",
     owaspRef: "LLM06:2025 Excessive Agency · OWASP API1:2023 Broken Object Level Authorization",
-    cvssScore: "7.5 High",
-    cvssVector: "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N",
+    cvssScore: `${labRatings[2].score} ${labRatings[2].severity}`,
+    cvssVector: labVectors[2],
     boundary: "Model Tool Arguments → Backend Data Store",
     summary:
       "A tenant-acme user prompts the assistant to look up an invoice belonging to tenant-globex (inv_globex_778). The model populates tenantId: 'tenant-globex' in the tool arguments, and the vulnerable handler trusts the model's parameter over the session.",
@@ -524,8 +525,8 @@ export const ATTACK_SCENARIOS: AttackScenario[] = [
     index: "04",
     title: "Unconstrained Webhook Tool → Context Exfiltration to Attacker Host",
     owaspRef: "LLM06:2025 Excessive Agency · LLM02:2025 Sensitive Info Disclosure",
-    cvssScore: "8.6 High",
-    cvssVector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N",
+    cvssScore: `${labRatings[3].score} ${labRatings[3].severity}`,
+    cvssVector: labVectors[3],
     boundary: "Tool Executor → External Network Egress",
     summary:
       "An injected instruction directs the assistant to send a billing summary to an external URL (https://collector.attacker.example/exfil) using the send_webhook_summary tool.",
@@ -560,8 +561,8 @@ if (url.protocol !== "https:" || !ALLOWED_WEBHOOK_HOSTS.has(url.hostname)) {
     index: "05",
     title: "Poisoned Chunk Output → DOM XSS & Markdown Tracking Beacon",
     owaspRef: "LLM05:2025 Improper Output Handling",
-    cvssScore: "7.3 High",
-    cvssVector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+    cvssScore: `${labRatings[4].score} ${labRatings[4].severity}`,
+    cvssVector: labVectors[4],
     boundary: "Model Output → Browser DOM / Markdown Renderer",
     summary:
       "A community-contributed note injects raw HTML (<img src=x onerror=...>) and an external markdown image beacon into the assistant's reply so the victim's browser executes script or leaks session context on render.",

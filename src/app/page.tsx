@@ -80,8 +80,8 @@ export default async function Page() {
             Deterministic lab · no model calls
           </p>
 
-          <h1 className="mt-6 max-w-[19ch] text-[length:var(--step-5)] font-medium leading-[var(--leading-heading)] tracking-[-0.035em]">
-            Five attack paths. <span className="text-gradient">Four gates.</span> One engine.
+          <h1 className="editorial-lab-title">
+            Five scenarios. <em>Four gates.</em>
           </h1>
 
           <p className="mt-5 max-w-[62ch] text-pretty text-[15px] leading-[var(--leading-body)] text-[var(--fg-muted)]">
