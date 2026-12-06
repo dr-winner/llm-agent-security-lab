@@ -1,0 +1,27 @@
+name: CVSS scoring checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  cvss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Verify published vectors and severity labels
+        run: node --no-warnings --experimental-strip-types --test src/lib/cvss-v31.test.ts
+      - name: Record scoring evidence
+        run: |
+          {
+            printf '## Lab scoring receipt\n\n'
+            printf 'Commit: `%s`\n\n' "$GITHUB_SHA"
+            printf '[Workflow run %s, attempt %s](%s/%s/actions/runs/%s/attempts/%s)\n\n' \
+              "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SERVER_URL" \
+              "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'Passed: published CVSS vector and severity checks. This is not production verification.\n'
+          } >> "$GITHUB_STEP_SUMMARY"
